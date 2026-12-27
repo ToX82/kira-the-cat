@@ -2,9 +2,10 @@ export type Profile = 'alto' | 'medio' | 'compatibile' | 'leggero' | 'minimo';
 
 export interface Quality {
     profile: Profile;
-    /** Pixel disegnati per pixel dello schermo: punto di partenza e minimo a cui può scendere. */
+    /** Pixel disegnati per pixel dello schermo: punto di partenza, minimo a cui può scendere e massimo a cui sale se c'è margine. */
     scale: number;
     least: number;
+    most: number;
     grass: number;
     shadows: number;
     trees: number;
@@ -20,11 +21,11 @@ export interface Quality {
 }
 
 const PROFILES: Record<Profile, Omit<Quality, 'profile'>> = {
-    alto: { scale: 1, least: 0.7, grass: 1, shadows: 2048, trees: 420, occlusion: true, lens: true, effects: true, texels: 1024, fur: 20 },
-    medio: { scale: 0.75, least: 0.5, grass: 0.4, shadows: 1024, trees: 260, occlusion: false, lens: true, effects: true, texels: 1024, fur: 12 },
-    compatibile: { scale: 0.75, least: 0.5, grass: 0.35, shadows: 1024, trees: 240, occlusion: false, lens: true, effects: true, texels: 1024, fur: 12 },
-    leggero: { scale: 0.75, least: 0.45, grass: 0.22, shadows: 1024, trees: 170, occlusion: false, lens: true, effects: true, texels: 512, fur: 8 },
-    minimo: { scale: 0.7, least: 0.45, grass: 0.14, shadows: 512, trees: 110, occlusion: false, lens: false, effects: false, texels: 256, fur: 0 },
+    alto: { scale: 1, least: 0.7, most: 1, grass: 1, shadows: 2048, trees: 420, occlusion: true, lens: true, effects: true, texels: 1024, fur: 20 },
+    medio: { scale: 0.75, least: 0.5, most: 0.75, grass: 0.4, shadows: 1024, trees: 260, occlusion: false, lens: true, effects: true, texels: 1024, fur: 12 },
+    compatibile: { scale: 0.75, least: 0.5, most: 0.75, grass: 0.35, shadows: 1024, trees: 240, occlusion: false, lens: true, effects: true, texels: 1024, fur: 12 },
+    leggero: { scale: 0.75, least: 0.45, most: 1.35, grass: 0.22, shadows: 1024, trees: 170, occlusion: false, lens: true, effects: true, texels: 512, fur: 8 },
+    minimo: { scale: 0.7, least: 0.45, most: 0.7, grass: 0.14, shadows: 512, trees: 110, occlusion: false, lens: false, effects: false, texels: 256, fur: 0 },
 };
 
 export const quality = (profile: Profile): Quality => ({ profile, ...PROFILES[profile] });
@@ -43,10 +44,13 @@ export class Governor {
     private calm = 0;
     /** Misure per cui vale ancora il sospetto che a frenare fosse il browser. */
     private choked = 0;
+    /** Fin dove salire: si abbassa se più nitido vuol dire meno fluido. */
+    private roof: number;
     scale: number;
 
     constructor(private readonly q: Quality, private readonly apply: (scale: number) => void) {
         this.scale = q.scale;
+        this.roof = q.most;
     }
 
     frame(dt: number): void {
@@ -65,8 +69,12 @@ export class Governor {
         } else if (fps < 42) {
             this.scale = Math.max(this.q.least, this.scale - (fps < 28 ? 0.15 : 0.08));
             this.calm = 0;
-        } else if (fps > 57 && ++this.calm > 6) {
-            this.scale = Math.min(this.q.scale, this.scale + 0.05);
+        } else if (fps < 55 && this.scale > this.q.scale) {
+            this.roof = this.scale = Math.max(this.q.scale, this.scale - 0.1);
+            this.calm = 0;
+        } else if (fps > 57 && ++this.calm > (fps > 85 ? 2 : 6)) {
+            // Molto oltre i sessanta il margine è certo e si sale in fretta
+            this.scale = Math.min(this.roof, this.scale + (fps > 85 ? 0.15 : 0.05));
             this.calm = 0;
         }
         if (this.scale !== before) this.apply(this.scale);

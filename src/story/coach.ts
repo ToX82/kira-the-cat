@@ -29,6 +29,10 @@ export class Coach {
     private sniffed: boolean;
     /** Secondi dall'ultima scoperta o dall'ultima annusata. */
     private lost = 0;
+    /** Da quanto si tiene premuto per dormire. */
+    private held = 0;
+    /** I gesti già spiegati da quando si è aperto il gioco. */
+    private readonly told = new Set<string>();
 
     constructor(private readonly play: Play, private readonly happenings: readonly Happening[], private readonly guide: Guide) {
         const { save } = play.stage;
@@ -93,10 +97,24 @@ export class Coach {
 
     /** Le prime cose da sapere, una alla volta, e una mano tesa a chi gira a vuoto. */
     private first(): string | null {
-        if (this.walked < 1.5) return 'Cammina {muovi}. Guardati attorno {guarda}.';
+        if (this.walked < 1.5) return 'Cammina {muovi}. Guardati\u00a0attorno {guarda}.';
         if (!this.sniffed) return 'Annusa l’aria {annusa}: le zampette dorate portano a qualcosa da scoprire.';
         const idle = this.lost % 150;
         return this.lost > 150 && idle < 10 && !this.guide.trail ? 'Dove si va? Annusa l’aria {annusa}.' : null;
+    }
+
+    /** La prima volta che si prova un gesto Kira dice che cosa fa. Mai sopra a un altro pensiero. */
+    private teach(dt: number): void {
+        const { deeds, carrying, stage: { kira } } = this.play, brief = !deeds.nap && this.held > 0 && this.held < 0.8;
+        this.held = deeds.nap ? this.held + dt : 0;
+        if (this.said || this.advice) return;
+        if (brief) return this.say('Per dormire insieme tieni premuto {dormi}.', 6);
+        const lesson = deeds.meow ? 'Miao! Ayumi risponde: segui la sua voce per ritrovarla.'
+            : deeds.paw && !this.prompt && !carrying ? 'La zampata {zampata} prende e spinge le cose. Avvicinati a ciò che luccica.'
+            : kira.sneaking && !kira.ducking ? 'Passo felpato: così gli animali non si spaventano.' : null;
+        if (!lesson || this.told.has(lesson)) return;
+        this.told.add(lesson);
+        this.say(lesson, 6);
     }
 
     update(dt: number): void {
@@ -105,6 +123,7 @@ export class Coach {
         if (play.near.fast > 0.3) this.walked += dt;
         this.lost += dt;
         this.watch();
+        this.teach(dt);
         if (this.news && (this.fresh -= dt) <= 0) this.news = null;
         const advice = this.here();
         this.age = advice === this.advice ? this.age + dt : 0;

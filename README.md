@@ -24,7 +24,7 @@ Poi apri <http://127.0.0.1:5190>. Un clic sulla scena blocca il mouse, Esc lo li
 | V | cambiare visuale: media, lontana, con gli occhi di Kira, vicina |
 | P o Esc | pausa |
 
-Su telefono e tablet: a sinistra si trascina per camminare (oltre il cerchio Kira corre), a destra per guardarsi attorno; i bottoni fanno le altre azioni e un tocco breve a destra è un'annusata. Funziona anche il gamepad.
+Su telefono e tablet: a sinistra si trascina per camminare (oltre il cerchio Kira corre), a destra per guardarsi attorno; ogni altra azione ha il suo bottone, con il nome scritto, e la pagina Comandi dice che cosa fa. Funziona anche il gamepad.
 
 Non sai che cosa fare? Annusa e segui le zampette dorate. I pensieri di Kira si tolgono da Opzioni, Aiuto.
 

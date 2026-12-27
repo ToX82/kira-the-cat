@@ -161,6 +161,8 @@ async function start(): Promise<void> {
         touch?.show(true);
         if (!fingers) void input.lock();
     };
+    /** Sul titolo le gatte si spostano a destra del menu; su uno schermo largo e basso il menu occupa di più. */
+    const beside = (): number => (innerWidth > innerHeight ? 0.26 + Math.max(0, innerWidth / innerHeight - 1.78) * 0.7 : 0);
     const stop = (page: 'titolo' | 'pausa'): void => {
         input.awake = false;
         input.unlock();
@@ -170,7 +172,7 @@ async function start(): Promise<void> {
         if (page === 'titolo') {
             follow.pitch = 0.5;
             follow.staged = 1;
-            follow.aside = innerWidth > innerHeight ? 0.26 : 0;
+            follow.aside = beside();
         }
         sound.pause(page === 'pausa');
         keep();
@@ -200,11 +202,12 @@ async function start(): Promise<void> {
     });
     let stale = true;
     const fit = (scale: number): void => {
-        renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5) * scale);
+        renderer.setPixelRatio(Math.min(devicePixelRatio, Math.min(devicePixelRatio, 1.5) * scale));
         renderer.setSize(innerWidth, innerHeight, false);
         camera.aspect = innerWidth / innerHeight;
         camera.fov = fieldOfView(camera.aspect);
         camera.updateProjectionMatrix();
+        if (story.dozing) follow.aside = beside();
         stale = true;
     };
     const governor = new Governor(q, fit);

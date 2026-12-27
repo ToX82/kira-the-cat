@@ -1,20 +1,20 @@
 import { Vector3, type PerspectiveCamera } from 'three/webgpu';
 import type { Device, Input } from '../core/input';
-import { ICON } from '../core/touch';
+import { BUTTONS, drawing } from '../core/touch';
 import type { Coach } from '../story/coach';
 
 export type Gesture = 'muovi' | 'guarda' | 'zampata' | 'annusa' | 'miagola' | 'dormi' | 'salta' | 'acquatta';
 
-/** Come si fa ogni gesto con ciò che si ha in mano: un tasto, un bottone, oppure il disegno del bottone sullo schermo. */
-const HOW: Record<Gesture, Record<Device, string>> = {
-    muovi: { tasti: 'W A S D', dita: 'trascina a sinistra', pad: 'levetta sinistra' },
-    guarda: { tasti: 'mouse', dita: 'trascina a destra', pad: 'levetta destra' },
-    annusa: { tasti: 'Q', dita: 'tocca a destra', pad: 'LT' },
-    zampata: { tasti: 'F', dita: ICON.paw, pad: 'X' },
-    miagola: { tasti: 'E', dita: ICON.meow, pad: 'Y' },
-    dormi: { tasti: 'R', dita: ICON.nap, pad: 'croce giù' },
-    salta: { tasti: 'Spazio', dita: ICON.jump, pad: 'A' },
-    acquatta: { tasti: 'C', dita: ICON.sneak, pad: 'B' },
+/** Come si fa ogni gesto con ciò che si ha in mano. Con le dita quasi tutti hanno un bottone sullo schermo, che ha già nome e disegno. */
+const HOW: Record<Gesture, Record<Exclude<Device, 'dita'>, string> & { dita?: string }> = {
+    muovi: { tasti: 'W A S D', dita: 'trascina il cerchio', pad: 'levetta sinistra' },
+    guarda: { tasti: 'mouse', dita: 'scorri sul lato destro', pad: 'levetta destra' },
+    annusa: { tasti: 'Q', pad: 'LT' },
+    zampata: { tasti: 'F', pad: 'X' },
+    miagola: { tasti: 'E', pad: 'Y' },
+    dormi: { tasti: 'R', pad: 'croce giù' },
+    salta: { tasti: 'Spazio', pad: 'A' },
+    acquatta: { tasti: 'C', pad: 'B' },
 };
 
 /** Un pensiero lungo va su due righe, e la prima finisce dove finisce una frase. */
@@ -38,11 +38,31 @@ export function pieces(text: string): (string | { gesture: Gesture })[] {
 
 function key(gesture: Gesture, device: Device): HTMLElement {
     const how = HOW[gesture][device], cap = document.createElement('kbd');
-    if (how.startsWith('<')) {
-        cap.innerHTML = `<svg viewBox="0 0 24 24" role="img" aria-label="${gesture}">${how}</svg>`;
+    if (how) cap.textContent = how;
+    else {
+        const [name, path] = BUTTONS[gesture as keyof typeof BUTTONS];
+        cap.innerHTML = drawing(path) + name;
         cap.className = 'disegno';
-    } else cap.textContent = how;
+    }
     return cap;
+}
+
+/** Un pensiero pronto da mostrare. La punteggiatura resta attaccata al gesto che la precede, anche andando a capo. */
+function words(text: string, device: Device): (Node | string)[] {
+    const out: (Node | string)[] = [];
+    for (const p of pieces(text)) {
+        const last = out.at(-1), mark = typeof p === 'string' && last instanceof HTMLElement ? /^[.,:;]/.exec(p)?.[0] : undefined;
+        if (typeof p !== 'string') {
+            const whole = document.createElement('span');
+            whole.className = 'intero';
+            whole.append(key(p.gesture, device));
+            out.push(whole);
+        } else if (mark) {
+            (last as HTMLElement).append(mark);
+            out.push(p.slice(1));
+        } else out.push(p);
+    }
+    return out;
 }
 
 const box = (id: string, tag = 'div'): HTMLElement => {
@@ -89,7 +109,7 @@ export class Hud {
     draw(coach: Coach, camera: PerspectiveCamera): void {
         this.root.hidden = false;
         const { device } = this.input, { line, news, prompt } = coach;
-        this.write(this.line, line, () => pieces(fold(line!)).map((p) => (typeof p === 'string' ? p : key(p.gesture, device))));
+        this.write(this.line, line, () => words(fold(line!), device));
         this.write(this.news, news && news.title, () => {
             const title = document.createElement('strong');
             title.textContent = news!.title;
@@ -97,10 +117,10 @@ export class Hud {
         });
         this.write(this.prompt, prompt && prompt.verb, () => [key('zampata', device), prompt!.verb]);
         if (!prompt) return;
-        // Sul telefono in alto ci sono i pensieri: il cartellino resta sotto
-        const p = this.at.copy(prompt.at).setY(prompt.at.y + 0.3).project(camera), clamp = (v: number, top = 0.86): number => Math.min(top, Math.max(-0.86, v));
-        // Dietro le spalle la proiezione si rovescia: il cartellino resta al centro in basso
-        const [x, y] = p.z < 1 ? [clamp(p.x), clamp(p.y, device === 'dita' ? 0.3 : 0.86)] : [0, -0.4];
-        this.prompt.style.translate = `calc(${((x + 1) / 2) * innerWidth}px - 50%) calc(${((1 - y) / 2) * innerHeight}px - 100%)`;
+        const p = this.at.copy(prompt.at).setY(prompt.at.y + 0.3).project(camera);
+        // Dietro le spalle la proiezione si rovescia: il cartellino resta al centro in basso. Dai bordi lo tiene lontano lo stile, che ne conosce la misura
+        const [x, y] = p.z < 1 ? [(p.x + 1) / 2, (1 - p.y) / 2] : [0.5, 0.7];
+        this.prompt.style.setProperty('--x', `${x * innerWidth}px`);
+        this.prompt.style.setProperty('--y', `${y * innerHeight}px`);
     }
 }

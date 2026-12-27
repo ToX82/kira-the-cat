@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CLUES, howFar, NAMES } from '../src/story/clues';
 import { ALL, TREASURES } from '../src/story/memories';
+import { BUTTONS } from '../src/core/touch';
 import { fold, pieces } from '../src/ui/hud';
 import { Floorplan } from '../src/world/paths';
 import { PLACES } from '../src/world/places';
@@ -24,6 +25,10 @@ describe('pensieri di Kira', () => {
         const folder = new URL('../src/story/', import.meta.url), said = readdirSync(folder).flatMap((f) => [...readFileSync(new URL(f, folder), 'utf8').matchAll(/(?<!\$)\{[a-z]+\}(?=[^'`\n]*['`])/g)].map((m) => m[0]));
         expect(said.length).toBeGreaterThan(20);
         expect(() => said.forEach(pieces)).not.toThrow();
+    });
+
+    it('ogni gesto senza parole sue ha un bottone sullo schermo', () => {
+        for (const g of ['zampata', 'annusa', 'miagola', 'dormi', 'salta', 'acquatta']) expect(BUTTONS).toHaveProperty(g);
     });
 
     it('ogni tesoro ha un nome', () => expect(Object.keys(NAMES).sort()).toEqual([...TREASURES].sort()));

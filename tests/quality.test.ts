@@ -33,6 +33,18 @@ describe('regolatore della risoluzione', () => {
         expect(g.scale).toBeLessThanOrEqual(quality('medio').scale);
     });
 
+    it('sul telefono sale oltre la partenza se c’è margine, e torna indietro se rallenta', () => {
+        const q = quality('leggero'), g = new Governor(q, () => {});
+        seconds(g, 115, 30);
+        expect(g.scale).toBe(q.most);
+        seconds(g, 50, 2.6); // la prima misura è ancora mista
+        const kept = g.scale;
+        expect(kept).toBeLessThan(q.most);
+        seconds(g, 115, 30);
+        expect(g.scale).toBeLessThanOrEqual(kept);
+        expect(g.scale).toBeGreaterThanOrEqual(q.scale);
+    });
+
     it('si riprende subito dopo che la finestra era coperta', () => {
         const g = make();
         seconds(g, 7, 20);

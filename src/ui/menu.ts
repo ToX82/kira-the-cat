@@ -1,4 +1,5 @@
 import type { Options, Save } from '../core/save';
+import { BUTTONS, drawing } from '../core/touch';
 import { CLUES } from '../story/clues';
 import { ALL, MEMORIES, type Memory, type Sort } from '../story/memories';
 
@@ -183,11 +184,11 @@ export class Menu {
     }
 
     private controls(): HTMLElement {
-        const rows: [string, string][] = this.touch
-            ? [['Camminare', 'trascina a sinistra'], ['Correre', 'trascina più lontano'], ['Guardarsi attorno', 'trascina a destra'], ['Annusare', 'tocco breve a destra'], ['Cambiare visuale', 'l’occhio in alto'], ['Le altre azioni', 'i bottoni in basso; per dormire tieni premuto']]
+        const rows: [string, string, string?][] = this.touch
+            ? [['Cammina', 'Trascina il cerchio in basso a sinistra.'], ['Corri', 'Tira il dito oltre il bordo del cerchio.'], ['Guardati attorno', 'Scorri il dito sul lato destro dello schermo.'], ...(['annusa', 'zampata', 'salta', 'miagola', 'acquatta', 'dormi', 'visuale', 'pausa'] as const).map((b): [string, string, string] => [BUTTONS[b][0], BUTTONS[b][2], BUTTONS[b][1]])]
             : [['Muoversi', 'W A S D o frecce'], ['Correre', 'Maiusc'], ['Saltare', 'Spazio'], ['Acquattarsi', 'C'], ['Zampata, prendere, posare', 'clic o F'], ['Annusare', 'clic destro o Q'], ['Miagolare', 'E'], ['Dormire insieme', 'tieni premuto R'], ['Cambiare visuale', 'V'], ['Pausa', 'P o Esc']];
         const list = el('dl');
-        for (const [what, how] of rows) list.append(el('dt', { textContent: what }), el('dd', { textContent: how }));
+        for (const [what, how, path] of rows) list.append(el('dt', { innerHTML: path ? drawing(path) + what : what }), el('dd', { textContent: how }));
         return this.sheet('Comandi', list, el('p', { cls: 'nota', textContent: 'Annusa: le zampette dorate portano a qualcosa da scoprire. I tesori si prendono con una zampata e si portano a casa, uno alla volta, nello scatolone della tana: ognuno accende una lucina. Dormire fa passare le ore e salva la partita. Nell’album c’è un indizio per ogni ricordo che manca.' }),
             ...(this.touch ? [] : [el('p', { cls: 'nota', textContent: 'Con il gamepad: levette per muoversi e guardare, A salta, X zampata, Y miagola, B acquatta, grilletti per annusare e correre, croce in giù per dormire, Select cambia visuale.' })]));
     }

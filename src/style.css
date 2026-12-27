@@ -1,6 +1,7 @@
 * { box-sizing: border-box; margin: 0; }
 /* Ciò che è nascosto non si vede e non si tocca, qualunque impaginazione abbia */
 [hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #26324a; }
 canvas { display: block; width: 100%; height: 100dvh; outline: none; touch-action: none; }
 #velo {
@@ -9,33 +10,37 @@ canvas { display: block; width: 100%; height: 100dvh; outline: none; touch-actio
     transition: opacity 1.6s ease;
 }
 #velo p { max-width: 34ch; padding: 1rem; }
-#velo small { position: absolute; bottom: 1.25rem; font-size: 0.8rem; opacity: 0.7; }
+#velo small { position: absolute; inset: auto 1rem calc(1.25rem + env(safe-area-inset-bottom)); font-size: 0.8rem; opacity: 0.7; }
 #velo.via { opacity: 0; pointer-events: none; }
 
-/* Comandi per chi gioca con le dita */
-#tocco { position: fixed; inset: 0; pointer-events: none; -webkit-user-select: none; user-select: none; color: #f3e3c4; }
+/* Comandi per chi gioca con le dita: ogni bottone ha il nome sotto il disegno */
+#tocco {
+    position: fixed; inset: 0; pointer-events: none; -webkit-user-select: none; user-select: none;
+    color: #fff8e8; font: 700 0.75rem/1 "Trebuchet MS", system-ui, sans-serif;
+}
 #tocco .levetta {
-    position: absolute; left: -54px; top: -54px; width: 108px; height: 108px; border-radius: 50%;
-    border: 2px solid rgb(243 227 196 / 0.45); opacity: 0; transition: opacity 0.25s, border-color 0.25s;
+    position: absolute; left: -54px; top: -54px; width: 108px; height: 108px; padding-top: 82px; border-radius: 50%; text-align: center;
+    border: 2px solid rgb(255 248 232 / 0.55); background: rgb(38 50 74 / 0.35);
+    translate: calc(70px + env(safe-area-inset-left)) calc(100dvh - 74px - env(safe-area-inset-bottom));
 }
-#tocco .levetta.viva { opacity: 1; }
+#tocco .levetta.viva { color: transparent; }
 #tocco .levetta.corsa { border-color: #efb93b; }
-#tocco .levetta i { position: absolute; left: 32px; top: 32px; width: 40px; height: 40px; border-radius: 50%; background: rgb(243 227 196 / 0.55); }
+#tocco .levetta i { position: absolute; left: 32px; top: 32px; width: 40px; height: 40px; border-radius: 50%; background: rgb(255 248 232 / 0.65); }
+#tocco .azioni, #tocco .cima { position: absolute; right: calc(0.75rem + env(safe-area-inset-right)); display: grid; gap: 0.5rem; }
+#tocco .azioni { bottom: calc(0.75rem + env(safe-area-inset-bottom)); grid-template-columns: repeat(2, 1fr); }
+#tocco .cima { top: calc(0.75rem + env(safe-area-inset-top)); grid-auto-flow: column; }
 #tocco button {
-    --lato: 60px;
-    position: absolute; right: calc(var(--x) + env(safe-area-inset-right)); bottom: calc(var(--y) + env(safe-area-inset-bottom));
-    width: var(--lato); height: var(--lato); padding: 0; border-radius: 50%; border: 2px solid rgb(243 227 196 / 0.45);
-    background: rgb(38 50 74 / 0.45); color: inherit; pointer-events: auto; touch-action: none; -webkit-tap-highlight-color: transparent;
+    display: grid; justify-items: center; align-content: center; gap: 0.3rem; min-width: 4.5rem; height: 4.25rem; padding: 0 0.35rem;
+    border-radius: 1.3rem; border: 2px solid rgb(255 248 232 / 0.4); background: rgb(38 50 74 / 0.66); color: inherit; font: inherit;
+    pointer-events: auto; touch-action: none; -webkit-tap-highlight-color: transparent;
 }
-#tocco .salta { --lato: 74px; --x: 1.1rem; --y: 1.3rem; }
-#tocco .zampa { --lato: 66px; --x: 6.7rem; --y: 1rem; }
-#tocco .miao { --x: 1.3rem; --y: 7rem; }
-#tocco .felpa { --lato: 52px; --x: 5.9rem; --y: 6.2rem; }
-#tocco .nanna { --lato: 52px; --x: 11.8rem; --y: 1rem; }
-#tocco .pausa, #tocco .vista { --lato: 46px; --x: 1rem; bottom: auto; top: calc(1rem + env(safe-area-inset-top)); }
-#tocco .vista { --x: 4.6rem; }
-#tocco button:active, #tocco button[aria-pressed="true"] { border-color: #efb93b; background: rgb(38 50 74 / 0.75); }
-#tocco svg { width: 50%; height: 50%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#tocco .cima button { min-width: 4rem; height: 3.4rem; gap: 0.15rem; }
+#tocco button:active, #tocco button[aria-pressed="true"] { border-color: #efb93b; background: rgb(38 50 74 / 0.9); }
+#tocco svg { width: 1.9rem; height: 1.9rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#tocco .cima svg { width: 1.5rem; height: 1.5rem; }
+@media (orientation: landscape) {
+    #tocco .azioni { grid-template: repeat(2, auto) / none; grid-auto-flow: column; }
+}
 
 /* Le parole sopra la scena: il pensiero di Kira, il gesto possibile, il ricordo appena trovato */
 #voce { position: fixed; inset: 0; pointer-events: none; -webkit-user-select: none; user-select: none; font: 600 1.125rem/1.4 "Trebuchet MS", system-ui, sans-serif; color: #2f3346; }
@@ -53,24 +58,37 @@ canvas { display: block; width: 100%; height: 100dvh; outline: none; touch-actio
 #ricordo strong { font: 600 1.35rem/1.2 "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
 #gesto {
     left: 0; top: 0; display: flex; align-items: center; gap: 0.55rem; padding: 0.35rem 1rem 0.35rem 0.4rem; min-height: 2.75rem; border: 0; border-radius: 1.4rem;
-    font: inherit; color: inherit; background: #fff8e8; box-shadow: 0 0.25rem 1rem rgb(24 34 58 / 0.3); white-space: nowrap; transform: scale(0.8); touch-action: none;
+    font: inherit; color: inherit; background: #fff8e8; box-shadow: 0 0.25rem 1rem rgb(24 34 58 / 0.3); text-align: left; transform: scale(0.8); touch-action: none;
+    --su: 0.75rem; --giu: 0.75rem; --lato: 0.75rem; width: max-content; max-width: calc(100vw - 0.75rem - var(--lato));
+    translate: clamp(0.75rem, var(--x) - 50%, 100vw - 100% - var(--lato)) clamp(var(--su), var(--y) - 100%, 100dvh - 100% - var(--giu));
 }
 #gesto.viva { transform: none; pointer-events: auto; }
 #voce kbd {
     display: inline-block; vertical-align: middle; min-width: 2rem; padding: 0.1rem 0.55rem; margin: 0 0.2rem; border-radius: 0.6rem; background: #2f3f66; color: #fff8e8;
     font: 700 1rem/1.7 "Trebuchet MS", system-ui, sans-serif; text-align: center;
 }
-#voce kbd.disegno { padding: 0.25rem; }
-#voce kbd svg { display: block; width: 1.5rem; height: 1.5rem; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-/* Con le dita i bottoni stanno in basso a destra e il pollice a sinistra: le parole salgono sopra di loro */
-@media (hover: none) and (pointer: coarse) {
-    #voce { font-size: 1rem; }
-    #pensiero { bottom: auto; top: calc(4.6rem + env(safe-area-inset-top)); max-width: min(30rem, 100vw - 2rem); }
-    #ricordo { top: calc(0.8rem + env(safe-area-inset-top)); max-width: calc(100vw - 16rem); }
+#voce .intero { white-space: nowrap; }
+#voce .intero kbd { margin-right: 0.1rem; }
+#voce kbd.disegno { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.6rem 0.1rem 0.4rem; }
+#voce kbd svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Con i bottoni sullo schermo le parole stanno in alto, una sotto l'altra, e il cartellino non finisce sopra i bottoni */
+.dita #voce {
+    --cima: calc(4.9rem + env(safe-area-inset-top));
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem; font-size: 1rem;
+    padding: var(--cima) calc(0.75rem + env(safe-area-inset-right)) 0 calc(0.75rem + env(safe-area-inset-left));
 }
-@media (hover: none) and (pointer: coarse) and (orientation: portrait) {
-    #ricordo { top: calc(4.6rem + env(safe-area-inset-top)); max-width: calc(100vw - 2rem); }
-    #pensiero { top: calc(9.2rem + env(safe-area-inset-top)); white-space: normal; text-wrap: balance; }
+.dita #pensiero, .dita #ricordo.viva { position: static; translate: none; max-width: min(34rem, 100%); }
+.dita #pensiero { padding-inline: 1rem; }
+.dita #ricordo { top: var(--cima); }
+.dita #gesto { --su: 35dvh; --giu: 15.5rem; }
+.dita #ricordo.viva ~ #gesto { --su: max(35dvh, 16rem); }
+@media (orientation: portrait) {
+    .dita #pensiero { white-space: normal; text-wrap: balance; }
+}
+@media (orientation: landscape) {
+    .dita #voce { --cima: calc(0.75rem + env(safe-area-inset-top)); padding-right: calc(9.5rem + env(safe-area-inset-right)); }
+    .dita #gesto { --giu: 0.75rem; --lato: calc(16rem + env(safe-area-inset-right)); }
+    .dita #ricordo.viva ~ #gesto { --su: max(35dvh, 9rem); }
 }
 
 /* Titolo, pausa, album, opzioni */
@@ -84,7 +102,7 @@ canvas { display: block; width: 100%; height: 100dvh; outline: none; touch-actio
 #menu :focus-visible { outline: 3px solid #efb93b; outline-offset: 2px; }
 
 #menu.titolo { display: grid; align-items: center; background: linear-gradient(90deg, rgb(24 34 58 / 0.72), rgb(24 34 58 / 0.34) 38%, transparent 62%); }
-#menu.titolo section { padding: 1.5rem clamp(1.5rem, 7vw, 7rem); width: min(30rem, 100%); }
+#menu.titolo section { padding: 1.5rem clamp(1.5rem, 7vw, 7rem); padding-left: max(clamp(1.5rem, 7vw, 7rem), 1rem + env(safe-area-inset-left)); width: min(30rem, 100%); }
 #menu .gemelle { width: clamp(5.5rem, 24vh, 11rem); margin-bottom: 1rem; }
 #menu .gemelle svg { display: block; width: 100%; }
 #menu.titolo h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); margin-bottom: 1.4rem; }
@@ -95,7 +113,7 @@ canvas { display: block; width: 100%; height: 100dvh; outline: none; touch-actio
 #menu.foglio { background: rgb(24 34 58 / 0.62); display: grid; align-items: start; justify-items: center; }
 #menu .pausa { align-self: center; padding: 2rem; }
 #menu .pausa h1 { font-size: 2.6rem; margin-bottom: 1.2rem; }
-#menu .pagina { background: #fbf1dc; color: #2f3346; width: min(66rem, 100%); min-height: 100%; padding: clamp(1.25rem, 4vw, 3rem); padding-bottom: 3rem; }
+#menu .pagina { background: #fbf1dc; color: #2f3346; width: min(66rem, 100%); min-height: 100%; --orlo: clamp(1.25rem, 4vw, 3rem); padding: calc(var(--orlo) + env(safe-area-inset-top)) calc(var(--orlo) + env(safe-area-inset-right)) calc(3rem + env(safe-area-inset-bottom)) calc(var(--orlo) + env(safe-area-inset-left)); }
 #menu .pagina header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
 #menu .pagina h1 { font-size: clamp(2rem, 5vw, 3rem); }
 #menu .pagina button:hover { background: rgb(47 51 70 / 0.1); }
@@ -121,13 +139,28 @@ canvas { display: block; width: 100%; height: 100dvh; outline: none; touch-actio
 #menu input[type="checkbox"] { width: 1.35rem; height: 1.35rem; }
 #menu select { font: inherit; color: inherit; background: #fffaf0; border: 2px solid rgb(47 51 70 / 0.35); border-radius: 0.5rem; padding: 0.45rem; }
 #menu dl { display: grid; grid-template-columns: minmax(9rem, auto) 1fr; gap: 0.5rem 1.5rem; max-width: 40rem; margin-bottom: 1.5rem; }
-#menu dt { font-weight: 700; }
+#menu dt { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; }
+#menu dt svg { flex: none; width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #menu dd { margin: 0; }
 
 @media (max-height: 30rem) and (orientation: landscape) {
-    #menu.titolo section { display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; width: min(38rem, 100%); }
+    #menu.titolo { background: linear-gradient(90deg, rgb(24 34 58 / 0.8), rgb(24 34 58 / 0.6) 55%, transparent 90%); }
+    #menu.titolo section { display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; width: min(44rem, 100%); }
     #menu .gemelle { grid-row: 1 / 3; width: 7rem; }
     #menu.titolo h1 { margin-bottom: 0.6rem; }
     #menu nav { flex-flow: row wrap; }
+    #menu.titolo nav { max-width: 22rem; }
+    #menu.titolo .primo { margin-right: 40%; }
+}
+/* Telefono dritto: disegno in alto, gatte in mezzo, menu in basso su fondo scuro */
+@media (max-width: 40rem) and (orientation: portrait) {
+    #menu.titolo { align-items: stretch; background: linear-gradient(0deg, rgb(24 34 58 / 0.88) 32%, rgb(24 34 58 / 0.55) 45%, transparent 62%); }
+    #menu.titolo section { display: grid; grid-template-rows: 1fr auto auto; padding-block: calc(1.5rem + env(safe-area-inset-top)) calc(1rem + env(safe-area-inset-bottom)); }
+    #menu.titolo h1 { margin-bottom: 0.8rem; font-size: min(2.6rem, 12vw); }
+    #menu.titolo nav { flex-flow: row wrap; }
+    #menu.titolo .primo { margin-right: 40%; }
+    #menu label:not(.spunta) { grid-template-columns: 1fr 1fr; }
+    #menu dl { grid-template-columns: 1fr; gap: 0.15rem; }
+    #menu dd { margin-bottom: 0.8rem; }
 }
 @media (prefers-reduced-motion: reduce) { #velo, #tocco *, #voce *, #menu * { transition: none; } }
