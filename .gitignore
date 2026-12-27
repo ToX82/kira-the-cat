@@ -1,6 +1,6 @@
 node_modules
 dist
-shots
+/shots
 tools/.venv
 tools/data/cache
 __pycache__
