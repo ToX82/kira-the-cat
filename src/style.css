@@ -1,0 +1,133 @@
+* { box-sizing: border-box; margin: 0; }
+/* Ciò che è nascosto non si vede e non si tocca, qualunque impaginazione abbia */
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #26324a; }
+canvas { display: block; width: 100%; height: 100dvh; outline: none; touch-action: none; }
+#velo {
+    position: fixed; inset: 0; display: grid; place-items: center; text-align: center;
+    background: #26324a; color: #f3e3c4; font: 500 1.25rem/1.5 "Trebuchet MS", system-ui, sans-serif;
+    transition: opacity 1.6s ease;
+}
+#velo p { max-width: 34ch; padding: 1rem; }
+#velo small { position: absolute; bottom: 1.25rem; font-size: 0.8rem; opacity: 0.7; }
+#velo.via { opacity: 0; pointer-events: none; }
+
+/* Comandi per chi gioca con le dita */
+#tocco { position: fixed; inset: 0; pointer-events: none; -webkit-user-select: none; user-select: none; color: #f3e3c4; }
+#tocco .levetta {
+    position: absolute; left: -54px; top: -54px; width: 108px; height: 108px; border-radius: 50%;
+    border: 2px solid rgb(243 227 196 / 0.45); opacity: 0; transition: opacity 0.25s, border-color 0.25s;
+}
+#tocco .levetta.viva { opacity: 1; }
+#tocco .levetta.corsa { border-color: #efb93b; }
+#tocco .levetta i { position: absolute; left: 32px; top: 32px; width: 40px; height: 40px; border-radius: 50%; background: rgb(243 227 196 / 0.55); }
+#tocco button {
+    --lato: 60px;
+    position: absolute; right: calc(var(--x) + env(safe-area-inset-right)); bottom: calc(var(--y) + env(safe-area-inset-bottom));
+    width: var(--lato); height: var(--lato); padding: 0; border-radius: 50%; border: 2px solid rgb(243 227 196 / 0.45);
+    background: rgb(38 50 74 / 0.45); color: inherit; pointer-events: auto; touch-action: none; -webkit-tap-highlight-color: transparent;
+}
+#tocco .salta { --lato: 74px; --x: 1.1rem; --y: 1.3rem; }
+#tocco .zampa { --lato: 66px; --x: 6.7rem; --y: 1rem; }
+#tocco .miao { --x: 1.3rem; --y: 7rem; }
+#tocco .felpa { --lato: 52px; --x: 5.9rem; --y: 6.2rem; }
+#tocco .nanna { --lato: 52px; --x: 11.8rem; --y: 1rem; }
+#tocco .pausa, #tocco .vista { --lato: 46px; --x: 1rem; bottom: auto; top: calc(1rem + env(safe-area-inset-top)); }
+#tocco .vista { --x: 4.6rem; }
+#tocco button:active, #tocco button[aria-pressed="true"] { border-color: #efb93b; background: rgb(38 50 74 / 0.75); }
+#tocco svg { width: 50%; height: 50%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Le parole sopra la scena: il pensiero di Kira, il gesto possibile, il ricordo appena trovato */
+#voce { position: fixed; inset: 0; pointer-events: none; -webkit-user-select: none; user-select: none; font: 600 1.125rem/1.4 "Trebuchet MS", system-ui, sans-serif; color: #2f3346; }
+#voce > * { position: absolute; opacity: 0; transition: opacity 0.35s, transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1); }
+#voce .viva { opacity: 1; }
+#pensiero {
+    left: 50%; bottom: calc(2rem + env(safe-area-inset-bottom)); translate: -50%; width: max-content; max-width: min(38rem, 100vw - 2rem); padding: 0.7rem 1.4rem;
+    border-radius: 1.5rem; background: #fff8e8; box-shadow: 0 0.35rem 1.4rem rgb(24 34 58 / 0.28); text-align: center; white-space: pre-line; transform: translateY(0.6rem);
+}
+#pensiero.viva, #ricordo.viva { transform: none; }
+#ricordo {
+    left: 50%; top: calc(1.25rem + env(safe-area-inset-top)); translate: -50%; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 0.7rem; width: max-content; max-width: calc(100vw - 2rem);
+    padding: 0.55rem 1.3rem; border-radius: 1.5rem; background: #f0b648; box-shadow: 0 0.35rem 1.4rem rgb(24 34 58 / 0.28); transform: translateY(-0.6rem);
+}
+#ricordo strong { font: 600 1.35rem/1.2 "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+#gesto {
+    left: 0; top: 0; display: flex; align-items: center; gap: 0.55rem; padding: 0.35rem 1rem 0.35rem 0.4rem; min-height: 2.75rem; border: 0; border-radius: 1.4rem;
+    font: inherit; color: inherit; background: #fff8e8; box-shadow: 0 0.25rem 1rem rgb(24 34 58 / 0.3); white-space: nowrap; transform: scale(0.8); touch-action: none;
+}
+#gesto.viva { transform: none; pointer-events: auto; }
+#voce kbd {
+    display: inline-block; vertical-align: middle; min-width: 2rem; padding: 0.1rem 0.55rem; margin: 0 0.2rem; border-radius: 0.6rem; background: #2f3f66; color: #fff8e8;
+    font: 700 1rem/1.7 "Trebuchet MS", system-ui, sans-serif; text-align: center;
+}
+#voce kbd.disegno { padding: 0.25rem; }
+#voce kbd svg { display: block; width: 1.5rem; height: 1.5rem; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Con le dita i bottoni stanno in basso a destra e il pollice a sinistra: le parole salgono sopra di loro */
+@media (hover: none) and (pointer: coarse) {
+    #voce { font-size: 1rem; }
+    #pensiero { bottom: auto; top: calc(4.6rem + env(safe-area-inset-top)); max-width: min(30rem, 100vw - 2rem); }
+    #ricordo { top: calc(0.8rem + env(safe-area-inset-top)); max-width: calc(100vw - 16rem); }
+}
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+    #ricordo { top: calc(4.6rem + env(safe-area-inset-top)); max-width: calc(100vw - 2rem); }
+    #pensiero { top: calc(9.2rem + env(safe-area-inset-top)); white-space: normal; text-wrap: balance; }
+}
+
+/* Titolo, pausa, album, opzioni */
+#menu { position: fixed; inset: 0; color: #fdf3dc; font: 500 1.0625rem/1.5 "Trebuchet MS", system-ui, sans-serif; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+#menu h1, #menu h2 { font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-weight: 600; line-height: 1.1; text-wrap: balance; }
+#menu button {
+    font: inherit; color: inherit; background: none; border: 0; padding: 0.55rem 1.1rem; min-height: 2.75rem; border-radius: 1.4rem; cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+#menu button:hover { background: rgb(253 243 220 / 0.16); }
+#menu :focus-visible { outline: 3px solid #efb93b; outline-offset: 2px; }
+
+#menu.titolo { display: grid; align-items: center; background: linear-gradient(90deg, rgb(24 34 58 / 0.72), rgb(24 34 58 / 0.34) 38%, transparent 62%); }
+#menu.titolo section { padding: 1.5rem clamp(1.5rem, 7vw, 7rem); width: min(30rem, 100%); }
+#menu .gemelle { width: clamp(5.5rem, 24vh, 11rem); margin-bottom: 1rem; }
+#menu .gemelle svg { display: block; width: 100%; }
+#menu.titolo h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); margin-bottom: 1.4rem; }
+#menu nav { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; margin-left: -1.1rem; }
+#menu .primo { background: #f0b648; color: #2c2a35; font-weight: 700; font-size: 1.2rem; padding-inline: 1.8rem; margin: 0 0 0.6rem 1.1rem; }
+#menu .primo:hover { background: #ffc95f; }
+
+#menu.foglio { background: rgb(24 34 58 / 0.62); display: grid; align-items: start; justify-items: center; }
+#menu .pausa { align-self: center; padding: 2rem; }
+#menu .pausa h1 { font-size: 2.6rem; margin-bottom: 1.2rem; }
+#menu .pagina { background: #fbf1dc; color: #2f3346; width: min(66rem, 100%); min-height: 100%; padding: clamp(1.25rem, 4vw, 3rem); padding-bottom: 3rem; }
+#menu .pagina header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+#menu .pagina h1 { font-size: clamp(2rem, 5vw, 3rem); }
+#menu .pagina button:hover { background: rgb(47 51 70 / 0.1); }
+#menu .indietro { border: 2px solid rgb(47 51 70 / 0.35); }
+#menu .pagina > p { max-width: 62ch; margin-bottom: 0.9rem; }
+#menu .nota { color: #5c5a5e; }
+#menu a { color: #1f5f7d; }
+
+#menu .gruppo { margin-top: 1.75rem; }
+#menu .gruppo h2 { font-size: 1.35rem; margin-bottom: 0.75rem; }
+#menu ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(11rem, 44%), 1fr)); gap: 1rem; }
+#menu li img, #menu li .zampa { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0.4rem; background: #e3d3b0; }
+#menu li p { margin-top: 0.35rem; line-height: 1.3; }
+#menu li.vuoto .zampa { background: none; border: 2px dashed #cdb990; }
+#menu li.vuoto p { color: #5c5a5e; font-style: italic; }
+#menu li svg { width: 100%; height: 100%; padding: 14%; fill: #cdb990; }
+
+#menu fieldset { border: 0; padding: 0; margin-bottom: 1.75rem; max-width: 34rem; }
+#menu legend { font: 600 1.35rem "Palatino Linotype", Palatino, Georgia, serif; padding: 0; margin-bottom: 0.5rem; }
+#menu label { display: grid; grid-template-columns: 1fr minmax(9rem, 14rem); align-items: center; gap: 1rem; min-height: 2.75rem; }
+#menu label.spunta { grid-template-columns: auto 1fr; justify-items: start; }
+#menu input { accent-color: #c9682f; }
+#menu input[type="checkbox"] { width: 1.35rem; height: 1.35rem; }
+#menu select { font: inherit; color: inherit; background: #fffaf0; border: 2px solid rgb(47 51 70 / 0.35); border-radius: 0.5rem; padding: 0.45rem; }
+#menu dl { display: grid; grid-template-columns: minmax(9rem, auto) 1fr; gap: 0.5rem 1.5rem; max-width: 40rem; margin-bottom: 1.5rem; }
+#menu dt { font-weight: 700; }
+#menu dd { margin: 0; }
+
+@media (max-height: 30rem) and (orientation: landscape) {
+    #menu.titolo section { display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; width: min(38rem, 100%); }
+    #menu .gemelle { grid-row: 1 / 3; width: 7rem; }
+    #menu.titolo h1 { margin-bottom: 0.6rem; }
+    #menu nav { flex-flow: row wrap; }
+}
+@media (prefers-reduced-motion: reduce) { #velo, #tocco *, #voce *, #menu * { transition: none; } }

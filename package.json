@@ -1,0 +1,29 @@
+{
+  "name": "kira-e-ayumi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "rete": "VITE_DIARIO=1 npm run build && vite preview --host",
+    "test": "vitest run",
+    "check": "tsc --noEmit",
+    "world": "tools/.venv/bin/python tools/world/build.py",
+    "shots": "node tools/shots/shoot.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "@types/three": "0.188.0",
+    "@webgpu/types": "0.1.74",
+    "playwright-core": "1.66.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "4.1.12"
+  }
+}

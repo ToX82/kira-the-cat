@@ -1,0 +1,10 @@
+node_modules
+dist
+shots
+tools/.venv
+tools/data/cache
+__pycache__
+docs/riferimenti/
+registro
+tools/textures/prova
+.env*

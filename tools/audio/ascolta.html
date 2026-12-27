@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>Kira e Ayumi: ascolto dei suoni</title>
+    <style>
+        body { margin: 0; padding: 16px 20px 60px; background: #f6efe2; color: #3b3226; font: 15px/1.45 system-ui, sans-serif; }
+        h1 { font-size: 20px; margin: 0 0 4px; }
+        h2 { font-size: 15px; margin: 18px 0 6px; }
+        p { margin: 0 0 10px; max-width: 70ch; }
+        button { font: inherit; margin: 0 6px 6px 0; padding: 6px 12px; border: 1px solid #b9a888; border-radius: 6px; background: #fffaf0; color: inherit; cursor: pointer; }
+        button:hover { background: #fdeccb; }
+        button.on { background: #e9c98a; }
+        label { margin-right: 14px; white-space: nowrap; }
+        input[type=range] { vertical-align: middle; width: 130px; }
+        select { font: inherit; }
+        #stato { position: fixed; left: 0; right: 0; bottom: 0; padding: 8px 20px; background: #3b3226; color: #f6efe2; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <h1>Ascolto dei suoni</h1>
+    <p>Tutto è sintetizzato qui, senza file. Il primo clic accende l'audio. Le voci cambiano a ogni pressione.</p>
+    <div id="banco"></div>
+    <div id="stato">In attesa del primo clic.</div>
+    <script type="module" src="./ascolta.ts"></script>
+</body>
+</html>

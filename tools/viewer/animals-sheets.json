@@ -1,0 +1,903 @@
+{
+ "cane": {
+  "columns": 4,
+  "shots": [
+   {
+    "animale": "cane",
+    "stato": "si alza",
+    "dopo": 6,
+    "giro": 90,
+    "alza": 6
+   },
+   {
+    "giro": 140
+   },
+   {
+    "giro": 180,
+    "alza": 4
+   },
+   {
+    "giro": 40,
+    "alza": 15
+   },
+   {
+    "giro": 150,
+    "dist": 0.9,
+    "mira": 0.72,
+    "avanti": 0.5,
+    "alza": 4
+   },
+   {
+    "giro": 90,
+    "dist": 0.9,
+    "mira": 0.72,
+    "avanti": 0.5,
+    "alza": 4
+   },
+   {
+    "giro": 180,
+    "dist": 0.9,
+    "mira": 0.72,
+    "avanti": 0.5,
+    "alza": 2
+   },
+   {
+    "stato": "abbaia",
+    "dopo": 0.2,
+    "giro": 110,
+    "dist": 1.3,
+    "mira": 0.65,
+    "avanti": 0.4
+   }
+  ]
+ },
+ "cane-giù": {
+  "columns": 4,
+  "shots": [
+   {
+    "animale": "cane",
+    "stato": "dorme",
+    "dopo": 2,
+    "giro": 90,
+    "alza": 8,
+    "avanti": 0
+   },
+   {
+    "giro": 150,
+    "alza": 14
+   },
+   {
+    "giro": 160,
+    "alza": 12,
+    "dist": 1.0,
+    "avanti": 0.35,
+    "mira": 0.15
+   },
+   {
+    "giro": 20,
+    "alza": 30
+   },
+   {
+    "stato": "alza la testa",
+    "dopo": 2.5,
+    "giro": 90,
+    "alza": 8
+   },
+   {
+    "giro": 150,
+    "alza": 12,
+    "dist": 1.2,
+    "avanti": 0.3,
+    "mira": 0.4
+   },
+   {
+    "stato": "si alza",
+    "dopo": 1.2,
+    "giro": 90,
+    "alza": 8,
+    "dist": 2.6,
+    "avanti": 0,
+    "mira": 0.35
+   },
+   {
+    "dopo": 0.6
+   },
+   {
+    "dopo": 0.8
+   },
+   {
+    "dopo": 0.8
+   },
+   {
+    "dopo": 2.5
+   },
+   {
+    "stato": "si sdraia",
+    "dopo": 1.4
+   }
+  ]
+ },
+ "galline": {
+  "columns": 4,
+  "shots": [
+   {
+    "animale": "galline",
+    "dopo": 0.5,
+    "giro": 90,
+    "alza": 8,
+    "dist": 1.6,
+    "segue": false
+   },
+   {
+    "giro": 150,
+    "alza": 10,
+    "dist": 1.2
+   },
+   {
+    "giro": 200,
+    "dist": 1.2
+   },
+   {
+    "giro": 20,
+    "alza": 25,
+    "dist": 1.4
+   },
+   {
+    "dopo": 1.0,
+    "giro": 120,
+    "dist": 1.5
+   },
+   {
+    "dopo": 0.7
+   },
+   {
+    "dopo": 0.6
+   },
+   {
+    "dopo": 0.9
+   },
+   {
+    "stato": "scappa",
+    "dopo": 0.25,
+    "giro": 120,
+    "dist": 2.2,
+    "segue": true,
+    "alza": 25
+   },
+   {
+    "dopo": 0.2
+   },
+   {
+    "dopo": 0.3,
+    "giro": 60
+   },
+   {
+    "dopo": 3,
+    "dist": 2.2,
+    "alza": 8
+   }
+  ]
+ },
+ "piccioni": {
+  "columns": 4,
+  "shots": [
+   {
+    "animale": "piccioni",
+    "dopo": 1.5,
+    "giro": 90,
+    "alza": 10,
+    "dist": 3.2,
+    "segue": false,
+    "mira": 0.2
+   },
+   {
+    "giro": 150,
+    "alza": 8,
+    "dist": 1.2,
+    "mira": 0.1
+   },
+   {
+    "dopo": 0.8,
+    "giro": 60,
+    "alza": 6,
+    "dist": 1.5
+   },
+   {
+    "giro": 30,
+    "alza": 35,
+    "dist": 2.2
+   },
+   {
+    "stato": "via!",
+    "dopo": 0.35,
+    "giro": 120,
+    "alza": 6,
+    "dist": 4,
+    "mira": 0.8
+   },
+   {
+    "dopo": 0.25
+   },
+   {
+    "dopo": 0.4,
+    "dist": 7,
+    "mira": 2
+   },
+   {
+    "dopo": 1.5,
+    "dist": 22,
+    "mira": 5,
+    "alza": -2
+   },
+   {
+    "dopo": 4,
+    "dist": 24
+   },
+   {
+    "dopo": 6,
+    "dist": 14,
+    "mira": 2
+   },
+   {
+    "dopo": 1.5,
+    "dist": 7,
+    "mira": 1
+   },
+   {
+    "dopo": 8,
+    "dist": 3.2,
+    "mira": 0.2,
+    "alza": 10
+   }
+  ]
+ },
+ "storni": {
+  "columns": 4,
+  "shots": [
+   {
+    "animale": "storni",
+    "dopo": 2,
+    "giro": 0,
+    "alza": -14,
+    "dist": 120,
+    "ora": 19.2,
+    "segno": false
+   },
+   {
+    "dopo": 5
+   },
+   {
+    "dopo": 5
+   },
+   {
+    "dopo": 5
+   },
+   {
+    "dopo": 5
+   },
+   {
+    "dopo": 5
+   },
+   {
+    "dopo": 5
+   },
+   {
+    "dopo": 5
+   },
+   {
+    "dopo": 5,
+    "dist": 60,
+    "alza": -25
+   },
+   {
+    "dopo": 0.3,
+    "dist": 20,
+    "alza": -30
+   },
+   {
+    "stato": "spariscono",
+    "dopo": 3,
+    "dist": 120,
+    "alza": -14
+   },
+   {
+    "dopo": 2.5
+   }
+  ]
+ },
+ "riccio": {
+  "columns": 4,
+  "shots": [
+   {
+    "animale": "riccio",
+    "dopo": 1,
+    "giro": 90,
+    "alza": 8,
+    "dist": 0.6,
+    "mira": 0.05
+   },
+   {
+    "giro": 30,
+    "alza": 10,
+    "dist": 0.45
+   },
+   {
+    "dopo": 1.5,
+    "giro": 150,
+    "alza": 25,
+    "dist": 0.6
+   },
+   {
+    "dopo": 2,
+    "giro": 0,
+    "alza": 5,
+    "dist": 0.4
+   },
+   {
+    "stato": "si appallottola",
+    "dopo": 0.15,
+    "giro": 90,
+    "alza": 8,
+    "dist": 0.6
+   },
+   {
+    "dopo": 0.6
+   },
+   {
+    "giro": 20,
+    "alza": 20
+   },
+   {
+    "stato": "si riapre",
+    "dopo": 0.8,
+    "giro": 90,
+    "alza": 8
+   },
+   {
+    "dopo": 0.7
+   },
+   {
+    "dopo": 1.2
+   },
+   {
+    "stato": "arriva Kira",
+    "dopo": 0.5
+   },
+   {
+    "stato": "Kira via",
+    "dopo": 5
+   }
+  ]
+ },
+ "airone": {
+  "columns": 4,
+  "shots": [
+   {
+    "animale": "airone",
+    "dopo": 2.5,
+    "giro": 90,
+    "alza": 5,
+    "dist": 2.4,
+    "mira": 0.5
+   },
+   {
+    "giro": 30,
+    "alza": 5,
+    "dist": 1.2,
+    "mira": 0.8
+   },
+   {
+    "giro": 140,
+    "alza": 12,
+    "dist": 2.2,
+    "mira": 0.5
+   },
+   {
+    "stato": "cammina",
+    "dopo": 1.2,
+    "giro": 90,
+    "alza": 5,
+    "dist": 2.4
+   },
+   {
+    "dopo": 0.5
+   },
+   {
+    "dopo": 3
+   },
+   {
+    "stato": "vola via",
+    "dopo": 0.3,
+    "dist": 4,
+    "mira": 0.8
+   },
+   {
+    "dopo": 0.4
+   },
+   {
+    "dopo": 0.6,
+    "dist": 5
+   },
+   {
+    "dopo": 1.5,
+    "dist": 6,
+    "giro": 60
+   },
+   {
+    "dopo": 0.3,
+    "dist": 3.5,
+    "giro": 120,
+    "alza": -10
+   },
+   {
+    "dopo": 0.4,
+    "giro": 20,
+    "alza": 30
+   }
+  ]
+ },
+ "corvo": {
+  "columns": 4,
+  "shots": [
+   {
+    "animale": "corvo",
+    "dopo": 1,
+    "giro": 90,
+    "alza": 6,
+    "dist": 1.2,
+    "mira": 0.15
+   },
+   {
+    "giro": 30,
+    "alza": 8,
+    "dist": 0.7,
+    "mira": 0.2
+   },
+   {
+    "dopo": 1.3,
+    "giro": 150,
+    "alza": 10,
+    "dist": 1.2
+   },
+   {
+    "stato": "gracchia",
+    "dopo": 0.2,
+    "giro": 90,
+    "alza": 6,
+    "dist": 0.9
+   },
+   {
+    "stato": "prende",
+    "dopo": 0.5,
+    "dist": 1.4
+   },
+   {
+    "dopo": 0.5
+   },
+   {
+    "dopo": 1.2,
+    "dist": 0.8,
+    "mira": 0.1
+   },
+   {
+    "dopo": 0.4
+   },
+   {
+    "stato": "vola al palo",
+    "dopo": 0.3,
+    "dist": 2.5,
+    "mira": 0.2
+   },
+   {
+    "dopo": 0.5,
+    "dist": 2.2
+   },
+   {
+    "dopo": 0.5,
+    "dist": 1.5,
+    "giro": 40
+   },
+   {
+    "dopo": 3,
+    "dist": 1,
+    "giro": 90,
+    "alza": 0
+   }
+  ]
+ },
+ "lucertola": {
+  "columns": 4,
+  "shots": [
+   {
+    "animale": "lucertola",
+    "dopo": 0.5,
+    "giro": 180,
+    "alza": 5,
+    "dist": 0.4
+   },
+   {
+    "giro": 220,
+    "alza": 20,
+    "dist": 0.22
+   },
+   {
+    "giro": 130,
+    "alza": -5,
+    "dist": 0.3
+   },
+   {
+    "stato": "scatto",
+    "dopo": 0.08,
+    "giro": 180,
+    "alza": 5,
+    "dist": 0.4
+   },
+   {
+    "dopo": 0.08
+   },
+   {
+    "dopo": 0.5
+   },
+   {
+    "stato": "scatto",
+    "dopo": 0.1,
+    "giro": 205,
+    "dist": 0.28
+   },
+   {
+    "stato": "sparisce",
+    "dopo": 0.25,
+    "giro": 180,
+    "dist": 0.9,
+    "segue": false
+   }
+  ]
+ },
+ "piccoli": {
+  "columns": 4,
+  "shots": [
+   {
+    "animale": "rondini",
+    "dopo": 1,
+    "giro": 0,
+    "alza": 8,
+    "dist": 14
+   },
+   {
+    "dopo": 0.7
+   },
+   {
+    "dopo": 0.8,
+    "dist": 7,
+    "alza": 3
+   },
+   {
+    "dopo": 0.5,
+    "dist": 5,
+    "giro": 60
+   },
+   {
+    "animale": "farfalle",
+    "dopo": 1,
+    "giro": 20,
+    "alza": 20,
+    "dist": 1.6
+   },
+   {
+    "dopo": 0.7,
+    "dist": 0.9
+   },
+   {
+    "dopo": 2,
+    "dist": 0.6,
+    "alza": 40
+   },
+   {
+    "dopo": 3,
+    "dist": 1.2,
+    "alza": 15
+   }
+  ]
+ },
+ "gatto": {
+  "columns": 4,
+  "shots": [
+   {
+    "animale": "gatto",
+    "dopo": 5,
+    "giro": 90,
+    "alza": 10,
+    "dist": 0.9,
+    "mira": 0.08
+   },
+   {
+    "giro": 200,
+    "alza": 25,
+    "dist": 0.6
+   },
+   {
+    "giro": 300,
+    "alza": 20,
+    "dist": 0.5
+   },
+   {
+    "giro": 350,
+    "alza": 12,
+    "dist": 0.45
+   },
+   {
+    "stato": "arriva Kira",
+    "dopo": 1.5,
+    "giro": 300,
+    "alza": 20,
+    "dist": 0.5
+   },
+   {
+    "dopo": 1,
+    "giro": 350,
+    "alza": 12,
+    "dist": 0.45
+   },
+   {
+    "stato": "Kira via",
+    "dopo": 2.5,
+    "giro": 300,
+    "alza": 20,
+    "dist": 0.5
+   },
+   {
+    "dopo": 2,
+    "giro": 110,
+    "alza": 20,
+    "dist": 0.8
+   }
+  ]
+ },
+ "riepilogo": {
+  "columns": 5,
+  "shots": [
+   {
+    "segue": true,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 6,
+    "animale": "cane",
+    "stato": "si alza",
+    "dopo": 6,
+    "giro": 110,
+    "dist": 2.6,
+    "mira": 0.35
+   },
+   {
+    "segue": true,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 14,
+    "animale": "cane",
+    "dopo": 1.5,
+    "giro": 120,
+    "dist": 1.9,
+    "mira": 0.2
+   },
+   {
+    "segue": true,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 12,
+    "animale": "cane",
+    "stato": "scodinzola",
+    "dopo": 8,
+    "giro": 60,
+    "dist": 2.4,
+    "mira": 0.35
+   },
+   {
+    "segue": false,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 8,
+    "animale": "galline",
+    "dopo": 0.5,
+    "giro": 90,
+    "dist": 1.6,
+    "mira": 0.2
+   },
+   {
+    "segue": true,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 25,
+    "stato": "scappa",
+    "dopo": 0.35,
+    "giro": 120,
+    "dist": 2.2,
+    "mira": 0.2
+   },
+   {
+    "segue": false,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 8,
+    "animale": "piccioni",
+    "dopo": 1.5,
+    "giro": 150,
+    "dist": 1.6,
+    "mira": 0.1
+   },
+   {
+    "segue": false,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 6,
+    "stato": "via!",
+    "dopo": 0.45,
+    "giro": 120,
+    "dist": 4,
+    "mira": 0.8
+   },
+   {
+    "segue": true,
+    "avanti": 0,
+    "ora": 19.2,
+    "segno": false,
+    "alza": -14,
+    "animale": "storni",
+    "dopo": 4,
+    "giro": 0,
+    "dist": 120,
+    "mira": 0
+   },
+   {
+    "segue": true,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 10,
+    "animale": "riccio",
+    "dopo": 2,
+    "giro": 50,
+    "dist": 0.5,
+    "mira": 0.05
+   },
+   {
+    "segue": true,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 14,
+    "stato": "si appallottola",
+    "dopo": 0.8,
+    "giro": 70,
+    "dist": 0.5,
+    "mira": 0.05
+   },
+   {
+    "segue": true,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 5,
+    "animale": "airone",
+    "dopo": 2.5,
+    "giro": 90,
+    "dist": 2.4,
+    "mira": 0.5
+   },
+   {
+    "segue": true,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 5,
+    "stato": "vola via",
+    "dopo": 1.3,
+    "dist": 5,
+    "giro": 70,
+    "mira": 0.8
+   },
+   {
+    "segue": true,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 6,
+    "animale": "corvo",
+    "dopo": 1,
+    "giro": 100,
+    "dist": 0.9,
+    "mira": 0.15
+   },
+   {
+    "segue": true,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 6,
+    "stato": "prende",
+    "dopo": 2.6,
+    "giro": 100,
+    "dist": 0.9,
+    "mira": 0.15
+   },
+   {
+    "segue": true,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 15,
+    "animale": "lucertola",
+    "dopo": 0.5,
+    "giro": 215,
+    "dist": 0.24,
+    "mira": 0
+   },
+   {
+    "segue": true,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 22,
+    "animale": "gatto",
+    "dopo": 5,
+    "giro": 320,
+    "dist": 0.55,
+    "mira": 0.08
+   },
+   {
+    "segue": true,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 12,
+    "stato": "arriva Kira",
+    "dopo": 2,
+    "giro": 350,
+    "dist": 0.45,
+    "mira": 0.08
+   },
+   {
+    "segue": true,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 3,
+    "animale": "rondini",
+    "dopo": 1.2,
+    "giro": 60,
+    "dist": 6,
+    "mira": 0
+   },
+   {
+    "segue": true,
+    "avanti": 0,
+    "ora": 15,
+    "segno": false,
+    "alza": 30,
+    "animale": "farfalle",
+    "dopo": 2,
+    "giro": 20,
+    "dist": 0.9,
+    "mira": 0
+   },
+   {
+    "segue": true,
+    "avanti": 0,
+    "ora": 19.2,
+    "segno": false,
+    "alza": -14,
+    "animale": "storni",
+    "dopo": 9,
+    "giro": 0,
+    "dist": 120,
+    "mira": 0
+   }
+  ]
+ }
+}

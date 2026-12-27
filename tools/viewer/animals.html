@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>Animali: prova dei modelli</title>
+    <style>
+        html, body { margin: 0; height: 100%; background: #111; overflow: hidden; font: 13px system-ui, sans-serif; color: #fff; }
+        canvas { display: block; width: 100%; height: 100%; }
+        #barra { position: fixed; left: 10px; top: 8px; right: 10px; display: flex; flex-wrap: wrap; gap: 4px; }
+        #barra button { font: inherit; padding: 3px 8px; border: 0; border-radius: 4px; background: #0008; color: #fff; cursor: pointer; }
+        #barra button.scelto { background: #b8763c; }
+        #barra span { flex-basis: 100%; height: 0; }
+        #aiuto { position: fixed; left: 10px; bottom: 8px; opacity: 0.85; pointer-events: none; text-shadow: 0 1px 2px #000; }
+    </style>
+</head>
+<body>
+    <canvas id="scena"></canvas>
+    <div id="barra"></div>
+    <div id="aiuto">trascina per girare · rotella per avvicinare · T cambia l'ora · clic destro sul terreno: Kira va lì (Maiusc: di corsa)</div>
+    <script type="module" src="./animals.ts"></script>
+</body>
+</html>

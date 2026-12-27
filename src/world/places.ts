@@ -1,0 +1,36 @@
+/** I luoghi della storia: x, z e direzione. Lì attorno non crescono aiuole e non si parcheggia. */
+export const PLACES = {
+    tana: [9.9, -26.4, 0.59],
+    piuma: [-30, -101, 0],
+    tappo: [-119.5, -84, 0],
+    scontrino: [24, -68, 0],
+    ghianda: [98, 152, 0],
+    nastro: [186, 26, 0.4],
+    riccio: [34, 326, 0],
+    mela: [152, 556, 0],
+    carrello: [-119, -112, -1.7],
+    piccioni: [-133, -92, 0],
+    porcospino: [84, 160, 1],
+    corvo: [66, 48, -0.9],
+    vecchio: [-26, 512, 0.7],
+    lucertola: [121, 62, 0.9],
+    airone: [246, 700, -1.2],
+    cuccia: [27.6, 424.6, 1.57],
+    cane: [30.4, 426, 1.2],
+    pollaio: [33.5, 417.6, 1.2],
+    galline: [33, 421.5, 0],
+    fieno: [28.2, 436.6, 0],
+    gru: [214, 6, 0.5],
+    totò: [-18, 494, 0.5],
+    pilone: [150, 622, 0.9],
+    nido: [58, 266, 0],
+    grata: [-80.4, -88, 0],
+    cartello: [196, 256, -2.2],
+    chiusa: [168, 664, 1.1],
+    balla: [226, 742, 2.7],
+    mercato: [22, -56, 3.0],
+    /** La lanterna a terra dietro In'sieme: fa le ombre giganti. */
+    ombre: [21.1, -19.9, 0],
+} as const satisfies Record<string, readonly [number, number, number]>;
+
+export type Place = keyof typeof PLACES;
